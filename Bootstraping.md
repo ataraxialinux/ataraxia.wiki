@@ -7,7 +7,7 @@ januslinux is fast and mini Linux distribution. One goal of januslinux is provid
 ## Installing host packages
 I'll use Debian as host Linux distribution. I'll recommend to use Debian sid or testing. Here is command to install host packages:
 ```
-apt-get install build-essential gcc-multilib g++-multilib m4 wget gawk bc bison flex libelf-dev libssl-dev texinfo python3 meson ninja-build cmake perl libtool autoconf automake autopoint gperf bsdtar libarchive-dev fakeroot -y
+apt-get install build-essential gcc-multilib g++-multilib m4 wget gawk bc bison flex libelf-dev libssl-dev texinfo python3 meson ninja-build cmake perl libtool autoconf automake autopoint gperf bsdtar libarchive-dev fakeroot re2c -y
 ```
 
 ## Installing pacman package manager
