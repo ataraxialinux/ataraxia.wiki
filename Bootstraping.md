@@ -23,7 +23,7 @@ make -j$($expr (nproc) + 1) && make -C contrib -j$(expr $(nproc) + 1)
 make install -j$(expr $(nproc) + 1) && make -C contrib install -j$(expr $(nproc) + 1)
 ```
 
-## Sudo, don't ask password!
+## Sudo, don't ask for password!
 januslinux uses sudo to perform some actions as root. So as not to bother entering a password we'll disable asking for that. Run this command as root: `nano /etc/sudores` and add this sting to file:
 ```
 *your username* ALL=(ALL) NOPASSWD: ALL
