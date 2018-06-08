@@ -44,6 +44,7 @@ This is second stage of building of januslinux. It's very easy to do. For that y
 ```
 x86_64 - 64-bit x86 architecture
 aarch64 - 64-bit ARM architecture
+armhf - 32-bit ARM (armv7l hard float) architecture
 ```
 You should build januslinux via this command:
 ```
