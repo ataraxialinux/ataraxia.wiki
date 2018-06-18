@@ -9,6 +9,10 @@ I'll use Debian as host Linux distribution. I'll recommend to use Debian sid or 
 ```
 apt-get install build-essential gcc-multilib g++-multilib m4 wget gawk bc bison flex libelf-dev libssl-dev texinfo python3 python2 meson ninja-build cmake perl libtool autoconf automake autopoint gperf bsdtar libarchive-dev fakeroot re2c xorriso -y
 ```
+But if you use ArchLinux you should install these packages:
+```
+pacman -S m4 wget gawk bc bison flex elfutils texinfo python python2 meson ninja re2c cmake perl libtool autoconf automake gettext gperf libarchive fakeroot base-devel
+```
 
 ## Installing pacman package manager
 First you need pacman package manager because januslinux using it. Here is instruction to build that. All actions should be performed as root.
