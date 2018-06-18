@@ -19,7 +19,7 @@ wget https://sources.archlinux.org/other/pacman/pacman-5.1.0.tar.gz
 tar -xf pacman-5.1.0.tar.gz
 cd pacman-5.1.0/
 ./configure --prefix=/usr --sysconfdir=/etc --localstatedir=/var --disable-nls
-make -j$($expr (nproc) + 1)
+make -j$($expr $(nproc) + 1)
 make install -j$(expr $(nproc) + 1)
 ```
 
