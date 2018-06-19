@@ -57,3 +57,9 @@ This is the final stage of building of januslinux. You should build januslinux's
 ```
 BARCH=[supported architecture] ./mk image
 ```
+
+# Building stage archive
+This is the second final stage of building of januslinux. You should build januslinux's stage archive image via this command:
+```
+BARCH=[supported architecture] ./mk stage
+```
