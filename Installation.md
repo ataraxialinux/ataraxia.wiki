@@ -60,8 +60,6 @@ For `/boot` you should allocate 512M+ and make this partition bootable.
 
 For `/` you may allocate any size.
 
-**WARNING**: Don't use `/home` and `swap` because it's not implemented in `/etc/fstab` yet!
-
 # Format partitions
 To format `/boot` partition you should use this command:
 ```
@@ -82,38 +80,23 @@ To mount `/boot` partition use this command:
 mkdir -p /mnt/boot
 mount /dev/[/boot partition] /mnt/boot
 ```
-**WARNING**: Don't use `/home` and `swap` because it's not implemented in `/etc/fstab` yet!
 
 # Installing base system
 Let's install base packages. Choose bootloader:
 ```
 syslinux - bootloader for BIOS
+efibootmgr - bootloader for EFI
 ```
-Let's create directory for `pacman`:
+Install base packages:
 ```
-mkdir -p /mnt/var/lib/pacman
-```
-Sync repositories:
-```
-pacman -Syy --root /mnt
-```
-And install base packages:
-```
-pacman -S base [your bootloader] --root /mnt
+pacstrap /mnt base [your bootloader] --root /mnt
 ```
 
 # Basic system configuration for boot
-Modify `/etc/fstab` via this command:
+Generating /etc/fstab
 ```
-vi/vim/nano/rnano /mnt/etc/fstab
+genfstab -U /mnt >> /mnt/etc/fstab
 ```
-Uncomment `/boot` and `/`.
-
-**WARNING**: Use only "For BIOS" for `/boot` because EFI bootloader packages isn't implemented.
-
-For `/boot` replace `/dev/sdX` to `/dev/[/boot partition]`
-
-For `/` replace `/dev/sdX` to `/dev/[/ partition]`
 
 # Installing bootloader
 januslinux uses syslinux as BIOS bootloader. To install that you need use these commands:
