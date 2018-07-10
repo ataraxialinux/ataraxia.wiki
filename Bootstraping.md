@@ -31,7 +31,7 @@ ln -sf bash sh
 ```
 
 # Building
-This is second stage of building of januslinux. It's very easy to do. For that you **MUST** login as **YOUR** user. januslinux supports 3 architectures:
+This is second stage of building of januslinux. It's very easy to do. For that you **MUST** login as **YOUR** user. januslinux supports 7 architectures:
 ```
 x86_64  - 64-bit x86 architecture
 aarch64 - 64-bit ARM architecture
