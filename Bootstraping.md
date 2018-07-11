@@ -18,7 +18,7 @@ mkdir -p /tmp/npkg
 wget https://github.com/protonesso/npkg/archive/0.1.1.tar.gz
 tar -xf 0.1.1.tar.gz
 cd npkg-0.1.1
-make install -j$(expr $(nproc) + 1)
+make PREFIX=/usr install -j$(expr $(nproc) + 1)
 ```
 
 ## dash is too bad!
