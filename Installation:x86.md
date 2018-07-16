@@ -162,3 +162,38 @@ tar -xvf januslinux-1.0-beta4-x86_64.tar.bz2 -C /mnt
 
 
 # Entering chroot
+To enter chroot we need to mount basic file systems. To do this use this command:
+```
+mount -t proc proc /mnt/proc
+mount -t sysfs none /mnt/sys
+mount --bind /dev /mnt/dev
+mount --bind /tmp /mnt/tmp
+```
+And then you can enter chroot using this command:
+```
+chroot /mnt /bin/bash
+```
+
+# Basic configuring
+januslinux have `vi` editor. You need to edit this files:
+```
+/etc/fstab - Required!
+/etc/hostname - To configure host name
+```
+
+# Changing root password
+This is optional step, but if you need it use this command:
+```
+passwd
+```
+
+
+# Final steps
+For make januslinux bootable you need to install bootloader. januslinux have these bootloaders:
+```
+syslinux - BIOS bootloader
+```
+
+
+# Congratulation
+You have installed januslinux on your computer. Explore!
