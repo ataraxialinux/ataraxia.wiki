@@ -66,13 +66,10 @@ To be written
 To be written
 
 ## Partition the disks
-januslinux have 1 partition program `fdisk`. To list disks use this command:
-```
-fdisk -l /dev/[your drive]
-```
+januslinux have two partition programs `cfdisk` and `fdisk`. To list disks use this command:
 To start partitioning use this command:
 ```
-fdisk /dev/[your drive]
+cfdisk /dev/[your drive]
 ```
 
 ## Format the partitions
@@ -160,6 +157,11 @@ To unpack stage archive use this command:
 tar -xvf januslinux-1.0-beta4-x86_64.tar.bz2 -C /mnt
 ```
 
+## Generating fstab
+To make januslinux bootable you should generate `/etc/fstab` file. To do this use this command:
+```
+genfstab -U /mnt >> /mnt/etc/fstab
+```
 
 # Entering chroot
 To enter chroot we need to mount basic file systems. To do this use this command:
@@ -177,7 +179,6 @@ chroot /mnt /bin/bash
 # Basic configuring
 januslinux have `vi` editor. You need to edit this files:
 ```
-/etc/fstab - Required!
 /etc/hostname - To configure host name
 ```
 
