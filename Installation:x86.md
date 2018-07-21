@@ -177,9 +177,11 @@ chroot /mnt /bin/bash
 ```
 
 # Basic configuring
-januslinux have `vi` editor. You need to edit this files:
+januslinux have two text editors `vi` and `nano`. You need to edit this files:
 ```
-/etc/hostname - To configure host name
+/etc/hostname  - To configure host name
+/etc/kmap.conf - To configure keymap. Just add your keymap that you've chosen in pre-installation process. (Optional)
+/etc/font.conf - To configure console font. (Optional)
 ```
 
 # Changing root password
