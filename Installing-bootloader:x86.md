@@ -11,7 +11,7 @@ efibootmgr - EFI bootloader
 
 
 # Installing syslinux
-You need have installed package of `syslinux`. So let's go!
+You need have installed `syslinux` package. So let's go!
 To install `syslinux` on your drive use this commands:
 ```
 extlinux --install /boot/syslinux
@@ -25,3 +25,16 @@ If your root partition is not `sda2` please replace it in `/boot/syslinux/syslin
 
 **ATTETION!**
 If you have installed bootloader on portable drive (USB flash drive, SD card etc.) you should add `rootwait` in `APPEND` string!
+
+
+# Installing efibootmgr
+You need have installed `efibootmgr` package. So let's go!
+To install `syslinux` on your drive use this commands:
+```
+efibootmgr -d /dev/[your drive] -p [number of your ESP partition] -c -L "januslinux" -l /vmlinuz -u "root=/dev/[your root partition] ro quiet"
+```
+**ATTETION!**
+If you have installed bootloader on portable drive (USB flash drive, SD card etc.) you should use this command:
+```
+efibootmgr -d /dev/[your drive] -p [number of your ESP partition] -c -L "januslinux" -l /vmlinuz -u "root=/dev/[your root partition] rootwait ro quiet"
+```
