@@ -193,6 +193,7 @@ passwd
 For make januslinux bootable you need to install bootloader. januslinux have these bootloaders:
 ```
 syslinux - BIOS bootloader
+efibootmgr - EFI bootloader
 ```
 
 
