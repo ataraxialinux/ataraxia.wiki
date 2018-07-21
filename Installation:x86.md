@@ -197,6 +197,7 @@ For make januslinux bootable you need to install bootloader. januslinux have the
 syslinux - BIOS bootloader
 efibootmgr - EFI bootloader
 ```
+If you don't know how to do this, please use this article: [Installing bootloader (x86)](https://github.com/JanusLinux/janus/wiki/Installing-bootloader:x86)
 
 
 # Congratulation
