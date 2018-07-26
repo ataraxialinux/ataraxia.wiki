@@ -35,10 +35,11 @@ This is second stage of building of januslinux. It's very easy to do. For that y
 ```
 x86_64  - 64-bit x86 architecture
 aarch64 - 64-bit ARM architecture
-ppc64le - 64-bit PowerPC architecture little-endian
 i586    - 32-bit x86 architecture
 armv7h  - 32-bit ARM architecture version 7 hard float
 armv6h  - 32-bit ARM architecture version 6 hard float
+mipsel  - 32-bit MIPS architecture (little endian)
+mips    - 32-bit MIPS architecture (big endian)
 ```
 You should build januslinux via this command:
 ```
