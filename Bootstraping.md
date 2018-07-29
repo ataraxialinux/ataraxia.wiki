@@ -41,11 +41,23 @@ armv6h  - 32-bit ARM architecture version 6 hard float
 mipsel  - 32-bit MIPS architecture (little endian)
 mips    - 32-bit MIPS architecture (big endian)
 ```
-You should build januslinux via this command:
+You should build januslinux temporary system via this command:
 ```
 BARCH=[supported architecture] ./mk bootstrap
 ```
 While januslinux builds I advice you to watch movie (or anime hehe) or do something another. When it finished I'll congratulate with success! So you've built januslinux. Enjoy!
+
+# Entering chroot
+To build januslinux you should enter chroot. To do this use this command:
+```
+./mk enter-chroot
+```
+
+# Building final system
+You need have entered chroot to do that! To build final system of januslinux use this command:
+```
+build-final-system
+```
 
 # Building image
 This is the final stage of building of januslinux. You should build januslinux's *.iso image via this command:
