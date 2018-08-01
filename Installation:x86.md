@@ -148,7 +148,7 @@ januslinux have pre-compiled rootfs. It's called stage archive.
 ## Download stage archive
 To download stage archive use this command:
 ```
-curl -C - -L -O https://github.com/JanusLinux/janus/releases/download/180710/januslinux-1.0-beta4-x86_64.tar.bz2
+curl -C - -L -O https://github.com/JanusLinux/janus/releases/download/1.0-beta4/januslinux-1.0-beta4-x86_64.tar.xz
 ```
 
 ## Unpack stage archive
