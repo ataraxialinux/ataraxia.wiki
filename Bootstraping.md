@@ -16,7 +16,7 @@ First you need pacman package manager because januslinux using it. Here is instr
 ```
 mkdir -p /tmp/npkg
 cd /tmp/npkg
-wget https://github.com/protonesso/npkg/archive/0.1.1.tar.gz
+wget https://github.com/protonesso/npkg/archive/0.1.2.tar.gz
 tar -xf 0.1.2.tar.gz
 cd npkg-0.1.2
 make PREFIX=/usr install -j$(expr $(nproc) + 1)
