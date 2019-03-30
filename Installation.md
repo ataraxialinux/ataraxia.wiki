@@ -175,17 +175,9 @@ genfstab -U /mnt >> /mnt/etc/fstab
 ```
 
 # Entering chroot
-To enter chroot we need to mount basic file systems. To do this use this command:
+To enter chroot use this command:
 ```
-mount -t proc proc /mnt/proc
-mount -t sysfs none /mnt/sys
-mount --bind /dev /mnt/dev
-mount --bind /tmp /mnt/tmp
-mount --bind /run /mnt/run
-```
-And then you can enter chroot using this command:
-```
-chroot /mnt /bin/mksh
+enter-chroot /mnt
 ```
 
 # Syncing local tree
