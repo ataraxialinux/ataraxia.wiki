@@ -1,5 +1,5 @@
 # Introduction
-Welcome to the "Package management" page! On this page, we're explaining the usage of januslinux's package manager called "pkgutils". pkgutils is a simple package manager made for januslinux. It's our for of [CRUX's](https://crux.nu/) pkgutils. To make the usage of pkgutils simple, we're using a fronted for pkgutils called "prt-get". prt-get compiles and installs "ports". ports are scripts which used by pkgutils and prt-get and intended to build and install packages automatically.
+Welcome to the "Package management" page! On this page, we're explaining the usage of Ataraxia Linux's package manager called "pkgutils". pkgutils is a simple package manager made for Ataraxia Linux. It's our for of [CRUX's](https://crux.nu/) pkgutils. To make the usage of pkgutils simple, we're using a fronted for pkgutils called "prt-get". prt-get compiles and installs "ports". ports are scripts which used by pkgutils and prt-get and intended to build and install packages automatically.
 
 ## Basic usage
 
@@ -44,4 +44,4 @@ To get more info about prt-get:
 prt-get help
 ```
 
-Enjoy using januslinux!
+Enjoy using Ataraxia Linux!

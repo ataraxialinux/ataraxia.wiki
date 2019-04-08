@@ -1,1 +1,1 @@
-Welcome to wiki of januslinux
+Welcome to Ataraxia Linux wiki!

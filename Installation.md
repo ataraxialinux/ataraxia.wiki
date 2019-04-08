@@ -1,11 +1,11 @@
 # Introduction
-Welcome to the "Installation:" page! In this page we are explaining installation method of januslinux for x86 and PowerPC-based PCs. Installation of januslinux is very similar to Gentoo or Arch installation method.
+Welcome to the "Installation:" page! In this page we are explaining installation method of Ataraxia Linux for x86 and PowerPC-based PCs. Installation of Ataraxia Linux is very similar to Gentoo or Arch installation method.
 
 
 # Pre-installation
 
 ## Listing keyboard layouts
-januslinux supports many keyboard layouts. By default it uses American keyboard layout. To list them you should use this command:
+Ataraxia Linux supports many keyboard layouts. By default it uses American keyboard layout. To list them you should use this command:
 ```
 ls /usr/share/kbd/keymaps/**/*.map.gz
 ```
@@ -17,13 +17,13 @@ loadkeys [your layout]
 ```
 
 ## Checking for EFI support [x86]
-januslinux supports EFI. To check for EFI use this command:
+Ataraxia Linux supports EFI. To check for EFI use this command:
 ```
 ls /sys/firmware/efi/efivars
 ```
 
 ## Listing network interfaces
-januslinux supports networking. To list available network devices use this command:
+Ataraxia Linux supports networking. To list available network devices use this command:
 ```
 ifconfig -a
 ```
@@ -33,7 +33,7 @@ ifconfig -a | less
 ```
 
 ## Setting up network for dhcp
-januslinux uses ifup/ifdown scripts. To setup your dhcp connection add these strings to `/etc/network/interfaces`:
+Ataraxia Linux uses ifup/ifdown scripts. To setup your dhcp connection add these strings to `/etc/network/interfaces`:
 ```
 auto lo [your interface]
 iface lo inet loopback
@@ -45,7 +45,7 @@ ifup -a
 ```
 
 ## Setting up static network
-januslinux uses ifup/ifdown scripts. To setup your static connection add these strings to `/etc/network/interfaces`:
+Ataraxia Linux uses ifup/ifdown scripts. To setup your static connection add these strings to `/etc/network/interfaces`:
 ```
 auto lo [your interface]
 iface lo inet loopback
@@ -66,7 +66,7 @@ To be written
 To be written
 
 ## Partition the disks
-januslinux have two partition programs `cfdisk`, `fdisk` and `gptfdisk`. To list disks use this command:
+Ataraxia Linux have two partition programs `cfdisk`, `fdisk` and `gptfdisk`. To list disks use this command:
 To start partitioning use this command:
 ```
 cfdisk /dev/[your drive]
@@ -153,23 +153,23 @@ swapon /dev/[swap partition]
 
 
 # Installing stage archive
-januslinux have pre-compiled rootfs. It's called stage archive.
+Ataraxia Linux have pre-compiled rootfs. It's called stage archive.
 
 ## Download stage archive
 To download stage archive use this command:
 ```
 cd /mnt
-curl -C - -L -O https://github.com/JanusLinux/janus/releases/download/[release]/januslinux-[release]-[architecture].tar.xz
+curl -C - -L -O https://github.com/ataraxialinux/ataraxia/releases/download/[release]/Ataraxia Linux-[release]-[architecture].tar.xz
 ```
 
 ## Unpack stage archive
 To unpack stage archive use this command:
 ```
-tar -xvf januslinux-[release]-[architecture].tar.xz -C /mnt
+tar -xvf Ataraxia Linux-[release]-[architecture].tar.xz -C /mnt
 ```
 
 ## Generating fstab
-To make januslinux bootable you should generate `/etc/fstab` file. To do this use this command:
+To make Ataraxia Linux bootable you should generate `/etc/fstab` file. To do this use this command:
 ```
 genfstab -U /mnt >> /mnt/etc/fstab
 ```
@@ -181,13 +181,13 @@ enter-chroot /mnt
 ```
 
 # Syncing local tree
-januslinux is a source-based Linux distribution. It uses `prt-get` to install ports. So we need get them:
+Ataraxia Linux is a source-based Linux distribution. It uses `prt-get` to install ports. So we need get them:
 ```
 reposync
 ```
 
 # Basic configuring
-januslinux have two text editors `vi` and `nano`. You need to edit this files:
+Ataraxia Linux have two text editors `vi` and `nano`. You need to edit this files:
 ```
 /etc/hostname  - To configure host name
 /etc/keymap    - To configure keymap. Just add your keymap that you've chosen in pre-installation process. (Optional)
@@ -224,4 +224,4 @@ grub-mkconfig -o /boot/grub/grub.cfg
 ```
 
 # Congratulation
-You have installed januslinux on your computer. Explore!
+You have installed Ataraxia Linux on your computer. Explore!
