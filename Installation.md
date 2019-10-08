@@ -4,19 +4,33 @@ Welcome to the "Installation:" page! In this page we are explaining installation
 
 # Pre-installation
 
+## Verify image
+Ataraxia Linux team provides a PGP keys to sign images. If you want to verify image, you should use GnuPG. Don't forget to add our public key to check signature.
+Check integrity of iso file:
+```
+gpg --with-fingerprint ataraxialinux-[CPU architecture].iso.sig ataraxialinux-[CPU architecture].iso
+```
+Same with stage archive:
+```
+gpg --with-fingerprint ataraxialinux-[CPU architecture].tar.zst ataraxialinux-[CPU architecture].tar.zst
+```
+
+## Boot into Live CD
+You should write Ataraxia's .iso image on your installation media. You can use your favorite method of doing this. After that, boot from your installation media.
+
 ## Listing keyboard layouts
 Ataraxia Linux supports many keyboard layouts. By default it uses American keyboard layout. To list them you should use this command:
 ```
-ls /usr/share/kbd/keymaps/**/*.map.gz
+ls /usr/share/keymaps/**/*.map.gz | less
 ```
 
 ## Setting up your keyboard layout
-If you haven't keyboard with American layout you should set keyboard layout via this command:
+If you don't have keyboard with American layout you should set keyboard layout via this command:
 ```
 loadkeys [your layout]
 ```
 
-## Checking for EFI support [x86]
+## Checking for EFI support [x86-only]
 Ataraxia Linux supports EFI. To check for EFI use this command:
 ```
 ls /sys/firmware/efi/efivars
@@ -25,45 +39,39 @@ ls /sys/firmware/efi/efivars
 ## Listing network interfaces
 Ataraxia Linux supports networking. To list available network devices use this command:
 ```
-ifconfig -a
-```
-But if you have small screen use this command:
-```
 ifconfig -a | less
 ```
 
 ## Setting up network for dhcp
-Ataraxia Linux uses ifup/ifdown scripts. To setup your dhcp connection add these strings to `/etc/network/interfaces`:
+Ataraxia Linux uses rc.network scripts. To setup your dhcp connection modify `/etc/rc.conf`:
 ```
-auto lo [your interface]
-iface lo inet loopback
-iface [your interface] inet dhcp
+interface="eth0"
+nettype="dhcp"
 ```
-And restart network configuration using this command:
+For static networks:
 ```
-ifup -a
+interface="eth0"
+nettype="static"
+address="192.168.1.100" # replace it with your address
+mask="24"
+gateway="192.168.1.1" # and your gateway
 ```
-
-## Setting up static network
-Ataraxia Linux uses ifup/ifdown scripts. To setup your static connection add these strings to `/etc/network/interfaces`:
+For wireless networks:
 ```
-auto lo [your interface]
-iface lo inet loopback
-iface [your interface] inet static
-address [your address]
-netmask [your netmask for example 255.255.255.0]
-gateway [your gateway]
+interface="wlan0"
+nettype="wireless"
 ```
-And restart network configuration using this command:
+and modify `/etc/wpa_supplicant/wpa_supplicant.conf` by adding this lines:
 ```
-ifup -a
+network={
+		ssid="[put your network name]"
+		psk="[put your network password]"
+}
 ```
-
-## Setting up wireless network
-To be written
-
-## Setting up ipv6
-To be written
+and finally start the network:
+```
+/etc/rc.d/rc.network
+```
 
 ## Partition the disks
 Ataraxia Linux have two partition programs `cfdisk`, `fdisk` and `gptfdisk`. To list disks use this command:
@@ -87,19 +95,19 @@ mkfs.ext2 /dev/[your boot partition]
 For EFI users:
 **WARNING**: Don't forget to change partition type to `EFI System Partition (ESP)`!
 ```
-mkfs.vfat /dev/[your boot partition]
+mkfs.fat -F32 /dev/[your boot partition]
 ```
 
 ### Format root partition
-Root partition should be format as `ext4` filesystem. To do this use this command:
+Root partition should be format with `reiser4` filesystem. To do this use this command:
 ```
-mkfs.ext4 /dev/[your root partition]
+mkfs.reiser4 /dev/[your root partition]
 ```
 
 ### Format home partition (optional)
-Home partition should be format as `ext4` filesystem. To do this use this command:
+Home partition also should be formatted as `reiser4` filesystem. To do this use this command:
 ```
-mkfs.ext4 /dev/[your home partition]
+mkfs.reiser4 /dev/[your home partition]
 ```
 
 ### Making swap partition (optional)
@@ -128,8 +136,8 @@ mount /dev/[boot partition] /mnt/boot
 ```
 **WARNING:** use this if you're EFI user
 ```
-mkdir -p /mnt/boot/efi
-mount /dev/[boot partition] /mnt/boot/efi
+mkdir -p /mnt/boot/EFI
+mount /dev/[boot partition] /mnt/boot/EFI
 ```
 
 ## Mount optional file systems
@@ -159,46 +167,71 @@ Ataraxia Linux have pre-compiled rootfs. It's called stage archive.
 To download stage archive use this command:
 ```
 cd /mnt
-curl -C - -L -O https://github.com/ataraxialinux/ataraxia/releases/download/[release]/Ataraxia Linux-[release]-[architecture].tar.xz
+curl -C - -L -O https://github.com/ataraxialinux/ataraxia/releases/download/[release]/ataraxialinux-[CPU architecture].tar.zst
 ```
 
 ## Unpack stage archive
 To unpack stage archive use this command:
 ```
-tar -xvf Ataraxia Linux-[release]-[architecture].tar.xz -C /mnt
+tar -xvf ataraxialinux-[CPU architecture].tar.zst -C /mnt
 ```
 
-## Generating fstab
-To make Ataraxia Linux bootable you should generate `/etc/fstab` file. To do this use this command:
+## Configuring fstab
+To make Ataraxia Linux bootable you should generate `/etc/fstab` file:
 ```
-genfstab -U /mnt >> /mnt/etc/fstab
+/dev/[boot partition]		/boot		ext2		noauto,noatime			1 2
+/dev/[root partition]		/		reiser4		defaults,noatime		0 0
+/dev/[home partition]		/home		reiser4		defaults,noatime		0 0
+/dev/[swap partition]		none		swap		defaults			0 0
 ```
 
 # Entering chroot
-To enter chroot use this command:
 ```
-enter-chroot /mnt
+mount --bind /proc /mnt/proc
+mount --bind /sys /mnt/sys
+mount --bind /dev /mnt/dev
+mount --bind /run /mnt/dev
+
+cp /etc/rc.conf /mnt/etc/rc.conf
+
+chroot /mnt /bin/mksh
 ```
 
 # Syncing local tree
-Ataraxia Linux is a source-based Linux distribution. It uses `prt-get` to install ports. So we need get them:
+Ataraxia Linux is a source-based Linux distribution. It uses `ne` to install ports. So we need get them:
 ```
 reposync
 ```
 
-# Basic configuring
-Ataraxia Linux have two text editors `vi` and `nano`. You need to edit this files:
+# Basic configuration
+Ataraxia Linux provides 'vi' as it's default text editor. You have to edit `/etc/rc.conf` for basic configuration.
+
+# Package manager configuration
+Edit `/etc/ne/config` to enable use of all of your CPU cores for compilation.
+
+# Extra network configuration:
+Edit `/etc/hosts`
 ```
-/etc/hostname  - To configure host name
-/etc/keymap    - To configure keymap. Just add your keymap that you've chosen in pre-installation process. (Optional)
-/etc/font      - To configure console font. (Optional)
+127.0.0.1	localhost.localdomain		localhost
+::1		localhost.localdomain		localhost
+127.0.1.1	*myhostname.localdomain*	*myhostname*
 ```
 
 # Changing root password
-This is optional step, but if you need it use this command:
+This is optional step:
 ```
 passwd
 ```
+
+# Creating user:
+```
+adduser [your user]
+```
+And add your use to specific group:
+```
+addgroup [your user] [group]
+```
+You have to add your use in *users* group
 
 
 # Final steps
@@ -208,19 +241,48 @@ grub - bootloader for x86 and PowerPC. Supports EFI and BIOS (for x86).
 ```
 Installing grub on your system:
 ```
-prt-get depinst grub
+ne -E grub
 ```
-To install grub on your device:
+and if you have EFI system:
+```
+ne -E efibootmgr grub
+```
+To install grub on your device (for x86):
 ```
 grub-install /dev/[device]
 ```
-EFI users should use this:
+For EFI users:
+```
+grub-install --target=[x86_64 or i386]-efi  --bootloader-id=grub_uefi --recheck
+```
+EFI users should use this (for PowerPC):
 ```
 grub-install
 ```
 And update configuration:
 ```
 grub-mkconfig -o /boot/grub/grub.cfg
+```
+
+Now, exit chroot environment:
+```
+exit
+```
+Unmount everything:
+```
+umount /mnt/proc
+umount /mnt/sys
+umount /mnt/dev
+umount /mnt/run
+umount /mnt/boot
+umount /mnt/home
+umount /mnt
+
+swapoff /dev/[swap partition]
+```
+and reboot:
+```
+reboot
 ```
 
 # Congratulation
