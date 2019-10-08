@@ -1,1 +1,6 @@
 Welcome to Ataraxia Linux wiki!
+
+Index of Wiki:
+ * [Bootstrapping](https://github.com/ataraxialinux/ataraxia/blob/master/docs/bootstrapping.md)
+ * [Installation](https://github.com/ataraxialinux/ataraxia/wiki/Installation)
+ * [Package management](https://github.com/ataraxialinux/ataraxia/wiki/Package-management)
