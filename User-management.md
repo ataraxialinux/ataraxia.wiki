@@ -32,4 +32,4 @@ Doas configuration can be managed by `/etc/doas.conf`. Here is an example of it:
 permit :wheel
 permit nopass [your user]
 ```
-Remember that your user should be in `wheel` group. For more information about doas: https://man.openbsd.org/doas.conf
+Remember that your user should be in `wheel` group. For more information about doas configuration: https://man.openbsd.org/doas.conf
