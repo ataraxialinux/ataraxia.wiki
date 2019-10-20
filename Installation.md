@@ -70,7 +70,7 @@ network={
 ```
 and finally start the network:
 ```
-/etc/rc.d/rc.network
+/etc/rc.d/rc.network start
 ```
 
 ## Partition the disks
