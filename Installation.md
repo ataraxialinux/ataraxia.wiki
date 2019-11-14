@@ -81,27 +81,27 @@ gdisk /dev/[your drive]
 ## Format the partitions
 You should have at least 1 partition for `/`. But you can add partitions for `/boot/`, `/home/` and `swap`.
 
-### Format boot partition
+### Format boot partition (optional for bios users)
 If you decided to make `/boot/` partition use this command: (It's optional in general, but required for EFI users)
 ```
 mkfs.ext2 /dev/[your boot partition]
 ```
-For EFI users:
+For EFI users (**REQUIRED**):
 **WARNING**: Don't forget to change partition type to `EFI System Partition (ESP)`!
 ```
 mkfs.fat -F32 /dev/[your boot partition]
 ```
 
 ### Format root partition
-Root partition should be format with `reiser4` filesystem. To do this use this command:
+Root partition should be format with `ext4` filesystem. To do this use this command:
 ```
-mkfs.reiser4 /dev/[your root partition]
+mkfs.ext4 /dev/[your root partition]
 ```
 
 ### Format home partition (optional)
-Home partition also should be formatted as `reiser4` filesystem. To do this use this command:
+Home partition also should be formatted as `ext4` filesystem. To do this use this command:
 ```
-mkfs.reiser4 /dev/[your home partition]
+mkfs.ext4 /dev/[your home partition]
 ```
 
 ### Making swap partition (optional)
@@ -173,10 +173,7 @@ tar -xvf ataraxialinux-[CPU architecture].tar.zst -C /mnt
 ## Configuring fstab
 To make Ataraxia Linux bootable you should generate `/etc/fstab` file:
 ```
-/dev/[boot partition]		/boot		ext2		noauto,noatime			1 2
-/dev/[root partition]		/		reiser4		defaults,noatime		0 0
-/dev/[home partition]		/home		reiser4		defaults,noatime		0 0
-/dev/[swap partition]		none		swap		defaults			0 0
+genfstab -U /mnt >> /mnt/etc/fstab
 ```
 
 # Entering chroot
@@ -201,7 +198,7 @@ reposync
 Ataraxia Linux provides 'vi' as it's default text editor. You have to edit `/etc/rc.conf` for basic configuration.
 
 # Package manager configuration
-Edit `/etc/ne/config` to enable use of all of your CPU cores for compilation.
+Edit `/etc/neko.config` to enable use of all of your CPU cores for compilation.
 
 # Extra network configuration:
 Edit `/etc/hosts`
@@ -235,11 +232,11 @@ grub - bootloader for x86 and PowerPC. Supports EFI and BIOS (for x86).
 ```
 Installing grub on your system:
 ```
-ne -E grub
+neko install grub
 ```
 and if you have EFI system:
 ```
-ne -E efibootmgr grub
+neko install efibootmgr grub
 ```
 To install grub on your device (for x86):
 ```
