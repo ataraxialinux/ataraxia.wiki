@@ -43,34 +43,28 @@ ifconfig -a | less
 ```
 
 ## Setting up network for dhcp
-Ataraxia Linux uses rc.network scripts. To setup your dhcp connection modify `/etc/rc.conf`:
+Ataraxia Linux uses perp services to setup network. To setup your dhcp connection go to `/etc/perp` and copy `udhcpc` directory to `udhcpc-[interface]` and run following commands:
 ```
-interface="eth0"
-nettype="dhcp"
+perpctl A udhcpc-[interface]
+perpctl u udhcpc-[interface]
 ```
-For static networks:
+For static networks you should modify `/etc/rc.d/rc.local` by adding following lines and run it:
 ```
-interface="eth0"
-nettype="static"
-address="192.168.1.100" # replace it with your address
-mask="24"
-gateway="192.168.1.1" # and your gateway
+ip addr add [your router address]/[your mask, usually it's 24] dev [interface] broadcast +
+ip link set [interface] up
+ip route add default via [your gateway]
 ```
-For wireless networks:
-```
-interface="wlan0"
-nettype="wireless"
-```
-and modify `/etc/wpa_supplicant/wpa_supplicant.conf` by adding this lines:
+For wireless networks, modify `/etc/wpa_supplicant/wpa_supplicant.conf` by adding this lines:
 ```
 network={
 		ssid="[put your network name]"
 		psk="[put your network password]"
 }
 ```
-and finally start the network:
+Go to `/etc/perp` and copy `wpa_supplicant` directory to `wpa_supplicant-[interface]` and run following commands:
 ```
-/etc/rc.d/rc.network start
+perpctl A wpa_supplicant-[interface]
+perpctl u wpa_supplicant-[interface]
 ```
 
 ## Partition the disks
