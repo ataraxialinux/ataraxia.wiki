@@ -1,11 +1,11 @@
 # Introduction
-Welcome to the "Installation:" page! In this page we are explaining installation method of Ataraxia Linux for x86 and PowerPC-based PCs. Installation of Ataraxia Linux is very similar to Gentoo or Arch installation method.
+Welcome to the "Installation:" page! In this page we are explaining installation method of Ataraxia GNU/Linux-Libre for x86 and PowerPC-based PCs. Installation of Ataraxia GNU/Linux-Libre is very similar to Gentoo or Arch installation method.
 
 
 # Pre-installation
 
 ## Verify image
-Ataraxia Linux team provides a PGP keys to sign images. If you want to verify image, you should use GnuPG. Don't forget to add our public key to check signature.
+Ataraxia GNU/Linux-Libre team provides a PGP keys to sign images. If you want to verify image, you should use GnuPG. Don't forget to add our public key to check signature.
 Check integrity of iso file:
 ```
 gpg --with-fingerprint ataraxialinux-[CPU architecture].iso.sig ataraxialinux-[CPU architecture].iso
@@ -19,7 +19,7 @@ gpg --with-fingerprint ataraxialinux-[CPU architecture].tar.zst ataraxialinux-[C
 You should write Ataraxia's .iso image on your installation media. You can use your favorite method of doing this. After that, boot from your installation media.
 
 ## Listing keyboard layouts
-Ataraxia Linux supports many keyboard layouts. By default it uses American keyboard layout. To list them you should use this command:
+Ataraxia GNU/Linux-Libre supports many keyboard layouts. By default it uses American keyboard layout. To list them you should use this command:
 ```
 ls /usr/share/keymaps/**/*.map.gz | less
 ```
@@ -31,19 +31,19 @@ loadkeys [your layout]
 ```
 
 ## Checking for EFI support [x86-only]
-Ataraxia Linux supports EFI. To check for EFI use this command:
+Ataraxia GNU/Linux-Libre supports EFI. To check for EFI use this command:
 ```
 ls /sys/firmware/efi/efivars
 ```
 
 ## Listing network interfaces
-Ataraxia Linux supports networking. To list available network devices use this command:
+Ataraxia GNU/Linux-Libre supports networking. To list available network devices use this command:
 ```
 ifconfig -a | less
 ```
 
 ## Setting up network for dhcp
-Ataraxia Linux uses perp services to setup network. To setup your dhcp connection go to `/etc/perp` and copy `udhcpc` directory to `udhcpc-[interface]` and run following commands:
+Ataraxia GNU/Linux-Libre uses perp services to setup network. To setup your dhcp connection go to `/etc/perp` and copy `udhcpc` directory to `udhcpc-[interface]` and run following commands:
 ```
 perpctl A udhcpc-[interface]
 perpctl u udhcpc-[interface]
@@ -68,7 +68,7 @@ perpctl u wpa_supplicant-[interface]
 ```
 
 ## Partition the disks
-Ataraxia Linux have two partition programs `cfdisk`, `fdisk` and `gptfdisk`. To list disks use this command:
+Ataraxia GNU/Linux-Libre have two partition programs `cfdisk`, `fdisk` and `gptfdisk`. To list disks use this command:
 To start partitioning use this command:
 ```
 cfdisk /dev/[your drive]
@@ -153,9 +153,8 @@ mount /dev/[home partition] /mnt/home
 swapon /dev/[swap partition]
 ```
 
-
 # Installing stage archive
-Ataraxia Linux have pre-compiled rootfs. It's called stage archive.
+Ataraxia GNU/Linux-Libre have pre-compiled rootfs. It's called stage archive.
 
 ## Download stage archive
 To download stage archive use this command:
@@ -171,7 +170,7 @@ tar -xvf ataraxialinux-[CPU architecture].tar.zst -C /mnt
 ```
 
 ## Configuring fstab
-To make Ataraxia Linux bootable you should generate `/etc/fstab` file:
+To make Ataraxia GNU/Linux-Libre bootable you should generate `/etc/fstab` file:
 ```
 genfstab -U /mnt >> /mnt/etc/fstab
 ```
@@ -189,13 +188,13 @@ chroot /mnt /bin/mksh
 ```
 
 # Syncing local tree
-Ataraxia Linux is a source-based Linux distribution. It uses `ne` to install ports. So we need get them:
+Ataraxia GNU/Linux-Libre is a source-based Linux distribution. It uses `neko` to install ports. So we need get them:
 ```
 reposync
 ```
 
 # Basic configuration
-Ataraxia Linux provides 'vi' as it's default text editor. You have to edit `/etc/rc.conf` for basic configuration.
+Ataraxia GNU/Linux-Libre provides 'vi' as it's default text editor. You have to edit `/etc/rc.conf` for basic configuration.
 
 # Package manager configuration
 Edit `/etc/neko.config` to enable use of all of your CPU cores for compilation.
@@ -277,4 +276,4 @@ reboot
 ```
 
 # Congratulation
-You have installed Ataraxia Linux on your computer. Explore!
+You have installed Ataraxia GNU/Linux-Libre on your computer. Explore!
