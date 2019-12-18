@@ -45,8 +45,7 @@ ifconfig -a | less
 ## Setting up network for dhcp
 Ataraxia GNU/Linux-Libre uses perp services to setup network. To setup your dhcp connection go to `/etc/perp` and copy `udhcpc` directory to `udhcpc-[interface]` and run following commands:
 ```
-perpctl A udhcpc-[interface]
-perpctl u udhcpc-[interface]
+chmod +t udhcpc-[interface]
 ```
 For static networks you should modify `/etc/rc.d/rc.local` by adding following lines and run it:
 ```
@@ -63,8 +62,7 @@ network={
 ```
 Go to `/etc/perp` and copy `wpa_supplicant` directory to `wpa_supplicant-[interface]` and run following commands:
 ```
-perpctl A wpa_supplicant-[interface]
-perpctl u wpa_supplicant-[interface]
+chmod +t wpa_supplicant-[interface]
 ```
 
 ## Partition the disks
@@ -215,13 +213,12 @@ passwd
 
 # Creating user:
 ```
-adduser [your user]
+useradd -mG users,wheel,audio,video,input [your user]
 ```
-And add your use to specific group:
+and change the password:
 ```
-addgroup [your user] [group]
+passwd [your user]
 ```
-You have to add your use in *users* group
 
 
 # Final steps
