@@ -1,29 +1,29 @@
 # Introduction
-Welcome to the "User management" page! On this page, we're explaining the usage of Ataraxia GNU/Linux-Libre's user utilities. Since Ataraxia GNU/Linux-Libre uses busybox as it's userland by default, it has a bit different commands for user management.
+Welcome to the "User management" page! On this page, we're explaining the usage of Ataraxia GNU/Linux-Libre's user utilities.
 
 # Adding users
 Adding users in Ataraxia made very simple! You just have to use `adduser` command:
 ```
-adduser [your user]
+useradd -mG users [your user]
 ```
 And it will automatically ask for password, but you can hit "Enter" key multiple times to avoid using of passwords.
 
 # Deleting users
 Deleting users is also very simple:
 ```
-deluser [your user]
+userdel -r [your user]
 ```
 
 # Adding users in groups
 Adding users in groups also made simple as possible:
 ```
-addgroup [your user] [your group]
+usermod -aG [your group] [your user]
 ```
 
 # Deleting users from groups
 It's same as adding users in group, but command called `delgroup`:
 ```
-delgroup [your user] [your group]
+gpasswd -d [your user] [your group]
 ```
 
 # doas configuration
