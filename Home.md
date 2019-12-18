@@ -5,3 +5,4 @@ Index of Wiki:
  * [Installation](https://github.com/ataraxialinux/ataraxia/wiki/Installation)
  * [Package management](https://github.com/ataraxialinux/ataraxia/wiki/Package-management)
  * [User management](https://github.com/ataraxialinux/ataraxia/wiki/User-management)
+ * [Desktop Environment](https://github.com/ataraxialinux/ataraxia/wiki/Desktop-Environment)
