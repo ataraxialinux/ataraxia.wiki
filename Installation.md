@@ -66,7 +66,10 @@ chmod +t wpa_supplicant-[interface]
 ```
 
 ## Partition the disks
-Ataraxia GNU/Linux-Libre have two partition programs `cfdisk`, `fdisk` and `gptfdisk`. To list disks use this command:
+Ataraxia GNU/Linux-Libre have 3 partition programs `cfdisk`, `fdisk` and `gdisk`. To list disks use this command:
+```
+fdisk -l
+```
 To start partitioning use this command:
 ```
 cfdisk /dev/[your drive]
