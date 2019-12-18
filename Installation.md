@@ -161,7 +161,7 @@ Ataraxia GNU/Linux-Libre have pre-compiled rootfs. It's called stage archive.
 To download stage archive use this command:
 ```
 cd /mnt
-curl -C - -L -O https://github.com/ataraxialinux/ataraxia/releases/download/[release]/ataraxialinux-[CPU architecture].tar.zst
+wget https://github.com/ataraxialinux/ataraxia/releases/download/[release]/ataraxialinux-[CPU architecture].tar.zst
 ```
 
 ## Unpack stage archive
