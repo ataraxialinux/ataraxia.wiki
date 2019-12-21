@@ -68,8 +68,7 @@ Next step will be service configuration:
 perpctl A dbus
 perpctl A consolekit
 perpctl A networkmanager
-perpctl A accounts-daemon
-perpctl A lxdm (if installed)
+perpctl A lightdm (if installed)
 ```
 
 # Modifying .xinitrc
