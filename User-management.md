@@ -1,5 +1,5 @@
 # Introduction
-Welcome to the "User management" page! On this page, we're explaining the usage of Ataraxia GNU/Linux-Libre's user utilities.
+Welcome to the "User management" page! On this page, we're explaining the usage of Ataraxia Linux's user utilities.
 
 # Adding users
 Adding users in Ataraxia made very simple! You just have to use `adduser` command:

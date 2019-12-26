@@ -1,5 +1,5 @@
 # Introduction
-Welcome to the "Package management" page! On this page, we're explaining the usage of Ataraxia GNU/Linux-Libre's package manager called "neko". neko is a simple package manager made for Ataraxia GNU/Linux-Libre. It used to be friendly package manager compatible with CRUX Pkgfiles. neko compiles and installs "ports". ports are scripts which used by neko and intended to build and install packages automatically.
+Welcome to the "Package management" page! On this page, we're explaining the usage of Ataraxia Linux's package manager called "neko". neko is a simple package manager made for Ataraxia Linux. It used to be friendly package manager compatible with CRUX Pkgfiles. neko compiles and installs "ports". ports are scripts which used by neko and intended to build and install packages automatically.
 
 ## Basic usage
 
@@ -44,4 +44,4 @@ To get more info about neko:
 neko help
 ```
 
-Enjoy using Ataraxia GNU/Linux-Libre!
+Enjoy using Ataraxia Linux!

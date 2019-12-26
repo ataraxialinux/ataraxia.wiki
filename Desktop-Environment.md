@@ -1,5 +1,5 @@
 # Introduction
-Welcome to the "Desktop Environment" page! On this page, we're explaining the installation of desktop environment in Ataraxia GNU/Linux-Libre.
+Welcome to the "Desktop Environment" page! On this page, we're explaining the installation of desktop environment in Ataraxia Linux.
 
 # Available desktops
 There is a few desktop environments supported by Ataraxia team.
@@ -58,7 +58,7 @@ perpctl A lxdm (if installed)
 ```
 
 # Installing GNOME
-GNOME is a full-featured desktop environment. It makes your life easier and productive. GNOME is a recommended for Ataraxia GNU/Linux-Libre. First, install the metapackage:
+GNOME is a full-featured desktop environment. It makes your life easier and productive. GNOME is a recommended for Ataraxia Linux. First, install the metapackage:
 **NOTE: the `gnome` metapackage will be done as soon as possible!**
 ```
 neko install gnome-core
