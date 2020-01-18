@@ -4,7 +4,7 @@ Welcome to the "User management" page! On this page, we're explaining the usage 
 # Adding users
 Adding users in Ataraxia made very simple! You just have to use `adduser` command:
 ```
-useradd -mG users [your user]
+useradd -m -G users [your user]
 ```
 And it will automatically ask for password, but you can hit "Enter" key multiple times to avoid using of passwords.
 
@@ -25,11 +25,3 @@ It's same as adding users in group, but command called `delgroup`:
 ```
 gpasswd -d [your user] [your group]
 ```
-
-# doas configuration
-Doas configuration can be managed by `/etc/doas.conf`. Here is an example of it:
-```
-permit :wheel
-permit nopass [your user]
-```
-Remember that your user should be in `wheel` group. For more information about doas configuration: https://man.openbsd.org/doas.conf
