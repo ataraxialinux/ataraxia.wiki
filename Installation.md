@@ -42,27 +42,27 @@ Ataraxia Linux supports networking. To list available network devices use this c
 ifconfig -a | less
 ```
 
-## Setting up network for dhcp
-Ataraxia Linux uses perp services to setup network. To setup your dhcp connection go to `/etc/perp` and copy `udhcpc` directory to `udhcpc-[interface]` and run following commands:
+## Setting up network
+Ataraxia Linux uses `netifrc` to setup network. Edit `/etc/conf.d/net` file:
 ```
-chmod +t udhcpc-[interface]
+# Static IP definition
+config_[interface]="192.168.0.2 netmask 255.255.255.0 brd 192.168.0.255"
+routes_[interface]="default via 192.168.0.1"
 ```
-For static networks you should modify `/etc/rc.d/rc.local` by adding following lines and run it:
+To use DHCP:
 ```
-ip addr add [your router address]/[your mask, usually it's 24] dev [interface] broadcast +
-ip link set [interface] up
-ip route add default via [your gateway]
+# DHCP definition
+config_[interface]="dhcp"
 ```
-For wireless networks, modify `/etc/wpa_supplicant/wpa_supplicant.conf` by adding this lines:
+And then you can start the network:
 ```
-network={
-		ssid="[put your network name]"
-		psk="[put your network password]"
-}
+cd /etc/init.d
+ln -sf net.lo net.[interface]
+/etc/init.d/net.[interface] start
 ```
-Go to `/etc/perp` and copy `wpa_supplicant` directory to `wpa_supplicant-[interface]` and run following commands:
+You may can activate network service to start it at boot
 ```
-chmod +t wpa_supplicant-[interface]
+rc-update add net.[interface] default
 ```
 
 ## Partition the disks
@@ -183,9 +183,17 @@ mount --bind /sys /mnt/sys
 mount --bind /dev /mnt/dev
 mount --bind /run /mnt/dev
 
-cp /etc/rc.conf /mnt/etc/rc.conf
-
 chroot /mnt /bin/mksh
+```
+
+# Timezone
+To set time zone:
+```
+ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
+```
+and run `hwclock` to save the changes:
+```
+hwclock --systohc
 ```
 
 # Syncing local tree
@@ -195,12 +203,32 @@ reposync
 ```
 
 # Basic configuration
-Ataraxia Linux provides 'vi' as it's default text editor. You have to edit `/etc/rc.conf` for basic configuration.
 
-# Package manager configuration
+## Hostname and domain information
+You may set up your hostname for your PC. It's quite easy by editing `/etc/conf.d/hostname`, but difficult to come up with a name:
+```
+hostname="mypc"
+```
+You can do same step for domain name:
+```
+dns_domain_lo="mylovelyhome"
+```
+
+## Network configuration
+Follow steps that you have done before installation.
+
+## Further configuration
+You can edit files for configuring the init system, font, keymap and so on:
+```
+nano /etc/rc.conf
+nano /etc/conf.d/keymap
+nano /etc/conf.d/consolefont
+```
+
+## Package manager configuration
 Edit `/etc/neko.config` to enable use of all of your CPU cores for compilation.
 
-# Extra network configuration:
+## Extra network configuration:
 Edit `/etc/hosts`
 ```
 127.0.0.1	localhost.localdomain		localhost
@@ -208,15 +236,15 @@ Edit `/etc/hosts`
 127.0.1.1	*myhostname.localdomain*	*myhostname*
 ```
 
-# Changing root password
+## Changing root password
 This is optional step:
 ```
 passwd
 ```
 
-# Creating user:
+## Creating user:
 ```
-useradd -mG users,wheel,audio,video,input [your user]
+useradd -m -G users,wheel,audio,video,input [your user]
 ```
 and change the password:
 ```
