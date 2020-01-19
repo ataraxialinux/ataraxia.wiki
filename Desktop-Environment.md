@@ -52,9 +52,9 @@ neko install xfce-core
 
 After installation you have to update perp configuration
 ```
-perpctl A dbus
-perpctl A consolekit (if installed)
-perpctl A lxdm (if installed)
+rc-update add dbus default
+rc-update add consolekit default
+rc-update add lxdm default (if LXDM is installed or lightdm)
 ```
 
 # Installing GNOME
@@ -65,13 +65,14 @@ neko install gnome-core
 ```
 Next step will be service configuration:
 ```
-perpctl A dbus
-perpctl A consolekit
-perpctl A networkmanager
-perpctl A lightdm (if installed)
+rc-update add dbus default
+rc-update add consolekit default
+rc-update add networkmanager default
+rc-update add openrc-settingsd default
+rc-update add gdm default (or lightdm)
 ```
 
-# Modifying .xinitrc
+# Modifying .xinitrc (if not using display manager)
 Before starting X11 we have to make .xinitrc file:
 ```
 nano ~/.xinitrc
