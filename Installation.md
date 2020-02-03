@@ -181,7 +181,7 @@ genfstab -U /mnt >> /mnt/etc/fstab
 mount --bind /proc /mnt/proc
 mount --bind /sys /mnt/sys
 mount --bind /dev /mnt/dev
-mount --bind /run /mnt/dev
+mount --bind /run /mnt/run
 
 chroot /mnt /bin/mksh
 ```
