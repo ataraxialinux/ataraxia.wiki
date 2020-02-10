@@ -4,21 +4,25 @@ Welcome to the "Package management" page! On this page, we're explaining the usa
 ## Basic usage
 
 ### Installing packages
-To build and install packages:
+To build and install or just install packages:
 ```
-neko install package1 package2 ... packageN
+emerge - build and install
+install - just install package
+```
+```
+neko emerge/install package1 package2 ... packageN
 ```
 if you don't want dependencies:
 ```
-neko install -d package1 package2 ... packageN
+neko emerge/install -d package1 package2 ... packageN
 ```
 If you want to do a build of a package without installation:
 ```
-neko install -n package1 package2 ... packageN
+neko emerge/install -n package1 package2 ... packageN
 ```
 If you don't want to deal with conflicts and rebuild already existing package:
 ```
-neko install -f package1 package2 ... packageN
+neko emerge/install -f package1 package2 ... packageN
 ```
 
 ### Removing packages
