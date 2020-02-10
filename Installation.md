@@ -226,7 +226,7 @@ nano /etc/conf.d/consolefont
 ```
 
 ## Package manager configuration
-Edit `/etc/neko.config` to enable use of all of your CPU cores for compilation.
+Edit `/etc/neko/make.conf` to enable use of all of your CPU cores for compilation.
 
 ## Extra network configuration:
 Edit `/etc/hosts`
@@ -259,11 +259,11 @@ grub - bootloader for x86 and PowerPC. Supports EFI and BIOS (for x86).
 ```
 Installing grub on your system:
 ```
-neko install grub
+neko emerge grub
 ```
 and if you have EFI system:
 ```
-neko install efibootmgr grub
+neko emerge efibootmgr grub
 ```
 To install grub on your device (for x86):
 ```
