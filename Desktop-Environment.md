@@ -31,23 +31,23 @@ Before installing X11 you have to add your user in `video` and `input` group. [R
 # Installing X11
 X11 installation is very easy.
 ```
-neko install xorg-server xinit xf86-video-[your driver] xf86-input-libinput
+neko emerge xorg-server xinit xf86-video-[your driver] xf86-input-libinput
 ```
 
 # Installing ConsoleKit
 ConsoleKit is very useful to track user sessions.
 ```
-neko install consolekit2
+neko emerge consolekit2
 ```
 
 # Installing Xfce
 Xfce is a simple and lightweight desktop environment. First, you have to install the xfce metapackage
 ```
-neko install xfce
+neko emerge xfce
 ```
 But if you need bare minimal Xfce you can use `xfce-core` metapackage
 ```
-neko install xfce-core
+neko emerge xfce-core
 ```
 
 After installation you have to update perp configuration
@@ -61,7 +61,7 @@ rc-update add lxdm default (if LXDM is installed or lightdm)
 GNOME is a full-featured desktop environment. It makes your life easier and productive. GNOME is a recommended for Ataraxia Linux. First, install the metapackage:
 **NOTE: the `gnome` metapackage will be done as soon as possible!**
 ```
-neko install gnome-core
+neko emerge gnome-core
 ```
 Next step will be service configuration:
 ```
