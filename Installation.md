@@ -66,7 +66,7 @@ rc-update add net.[interface] default
 ```
 
 ## Partition the disks
-Ataraxia Linux have 3 partition programs `cfdisk`, `fdisk` and `gdisk`. To list disks use this command:
+Ataraxia Linux have 3 partition programs `cfdisk`, `fdisk`, `gdisk` and `cgdisk`. To list disks use this command:
 ```
 fdisk -l
 ```
