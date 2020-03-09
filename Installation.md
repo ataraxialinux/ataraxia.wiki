@@ -221,7 +221,7 @@ Follow steps that you have done before installation.
 You can edit files for configuring the init system, font, keymap and so on:
 ```
 nano /etc/rc.conf
-nano /etc/conf.d/keymap
+nano /etc/conf.d/keymaps
 nano /etc/conf.d/consolefont
 ```
 
