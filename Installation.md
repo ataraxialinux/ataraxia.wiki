@@ -271,7 +271,7 @@ grub-install /dev/[device]
 ```
 For EFI users:
 ```
-grub-install --target=[x86_64 or i386]-efi  --bootloader-id=grub_uefi --recheck
+grub-install --target=[x86_64 or i386]-efi --efi-directory=[EFI directory] --bootloader-id=GRUB
 ```
 EFI users should use this (for PowerPC):
 ```
