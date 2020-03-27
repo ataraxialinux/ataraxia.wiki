@@ -201,6 +201,11 @@ Ataraxia Linux is a source-based Linux distribution. It uses `neko` to install p
 ```
 reposync
 ```
+# Installing firmware (REQUIRED!)
+Ataraxia uses binary blobs for some devices. They can activate 3D acceleration (like nouveau does), add some functionality or even make your computer boot (people who use AMD/ATI Radeon cards must install firmware to make your computer boot). Let's install firmware:
+```
+neko emerge linux-firmware
+```
 
 # Basic configuration
 
