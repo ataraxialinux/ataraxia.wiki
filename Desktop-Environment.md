@@ -34,10 +34,10 @@ X11 installation is very easy.
 neko emerge xorg-server xinit xf86-video-[your driver] xf86-input-libinput
 ```
 
-# Installing ConsoleKit
-ConsoleKit is very useful to track user sessions.
+# Installing Elogind
+Elogind is very useful to track user sessions.
 ```
-neko emerge consolekit2
+neko emerge elogind
 ```
 
 # Installing Xfce
@@ -53,23 +53,26 @@ neko emerge xfce-core
 After installation you have to update perp configuration
 ```
 rc-update add dbus default
-rc-update add consolekit default
+rc-update add elogind default
 rc-update add lxdm default (if LXDM is installed or lightdm)
 ```
 
 # Installing GNOME
 GNOME is a full-featured desktop environment. It makes your life easier and productive. GNOME is a recommended for Ataraxia Linux. First, install the metapackage:
-**NOTE: the `gnome` metapackage will be done as soon as possible!**
+```
+neko emerge gnome
+```
+But if you need bare minimal GNOME you can use `gnome-core` metapackage
 ```
 neko emerge gnome-core
 ```
 Next step will be service configuration:
 ```
 rc-update add dbus default
-rc-update add consolekit default
+rc-update add elogind default
 rc-update add networkmanager default
 rc-update add openrc-settingsd default
-rc-update add gdm default (or lightdm)
+rc-update add gdm default
 ```
 
 # Modifying .xinitrc (if not using display manager)
@@ -79,7 +82,7 @@ nano ~/.xinitrc
 ```
 The we should add following lines:
 ```
-exec ck-launch-session [gnome-session/startxfce4/enlightenment_start/or session command for your window manager]
+exec [gnome-session/startxfce4/enlightenment_start/or session command for your window manager]
 ```
 
 # Starting X11
