@@ -18,7 +18,7 @@ There is a few desktop environments supported by Ataraxia team.
 | sway           |       yes       |
 | enlightenment  |       yes       |
 | Xfce           |       yes       |
-| GNOME          | yes, apps are in progress |
+| GNOME          |       yes       |
 | Cinnamon       |       no        |
 | MATE           |       no        |
 | LXDE           |       no        |
