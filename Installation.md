@@ -167,7 +167,7 @@ wget https://github.com/ataraxialinux/ataraxia/releases/download/[release]/atara
 ## Unpack stage archive
 To unpack stage archive use this command:
 ```
-tar -xvf ataraxialinux-[CPU architecture].tar.zst -C /mnt
+bsdtar -xvf ataraxialinux-[CPU architecture].tar.zst -C /mnt
 ```
 
 ## Configuring fstab
