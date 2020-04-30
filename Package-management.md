@@ -43,7 +43,14 @@ neko upgrade
 ```
 
 ## Masking packages
-If you want to ignore or don't want to upgrade specific packages, add them in `/etc/neko/mask`.
+If you want to ignore or don't want to upgrade specific packages, add them in `/etc/neko/mask`
+For example
+```
+gcc
+musl
+linux
+xorg-server
+```
 
 ## And so on..
 To get more info about neko:
