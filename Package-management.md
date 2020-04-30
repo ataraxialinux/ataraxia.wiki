@@ -42,6 +42,9 @@ Second, you can perform update:
 neko upgrade
 ```
 
+## Masking packages
+If you want to ignore or don't want to upgrade specific packages, add them in `/etc/neko/mask`.
+
 ## And so on..
 To get more info about neko:
 ```
