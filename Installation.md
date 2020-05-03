@@ -129,11 +129,6 @@ mount /dev/[root partition] /mnt
 mkdir -p /mnt/boot
 mount /dev/[boot partition] /mnt/boot
 ```
-**WARNING:** use this if you're EFI user
-```
-mkdir -p /mnt/boot/EFI
-mount /dev/[boot partition] /mnt/boot/EFI
-```
 
 ## Mount optional file systems
 In order you should to mount home and swap partitions. Mount partitions order:
