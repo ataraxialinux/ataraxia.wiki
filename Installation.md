@@ -42,27 +42,33 @@ Ataraxia Linux supports networking. To list available network devices use this c
 ifconfig -a | less
 ```
 
-## Setting up network
-Ataraxia Linux uses `netifrc` to setup network. Edit `/etc/conf.d/net` file:
+
+## Setting up network for dhcp
+
+Ataraxia Linux uses ifup/ifdown scripts. To setup your dhcp connection add these strings to /etc/network/interfaces:
 ```
-# Static IP definition
-config_[interface]="192.168.0.2 netmask 255.255.255.0 brd 192.168.0.255"
-routes_[interface]="default via 192.168.0.1"
+auto lo [your interface]
+iface lo inet loopback
+iface [your interface] inet dhcp
 ```
-To use DHCP:
+And restart network configuration using this command:
 ```
-# DHCP definition
-config_[interface]="dhcp"
+ifup -a
 ```
-And then you can start the network:
+## Setting up static network
+
+Ataraxia Linux uses ifup/ifdown scripts. To setup your static connection add these strings to /etc/network/interfaces:
 ```
-cd /etc/init.d
-ln -sf net.lo net.[interface]
-/etc/init.d/net.[interface] start
+auto lo [your interface]
+iface lo inet loopback
+iface [your interface] inet static
+address [your static address]
+netmask [your netmask for example 255.255.255.0]
+gateway [your gateway]
 ```
-You may can activate network service to start it at boot
+And restart network configuration using this command:
 ```
-rc-update add net.[interface] default
+ifup -a
 ```
 
 ## Partition the disks
