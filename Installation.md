@@ -211,25 +211,13 @@ neko emerge linux-firmware
 # Basic configuration
 
 ## Hostname and domain information
-You may set up your hostname for your PC. It's quite easy by editing `/etc/conf.d/hostname`, but difficult to come up with a name:
+You may set up your hostname for your PC. It's quite easy by editing `/etc/hostname`, but difficult to come up with a name:
 ```
-hostname="mypc"
-```
-You can do same step for domain name:
-```
-dns_domain_lo="mylovelyhome"
+mypc
 ```
 
 ## Network configuration
 Follow steps that you have done before installation.
-
-## Further configuration
-You can edit files for configuring the init system, font, keymap and so on:
-```
-nano /etc/rc.conf
-nano /etc/conf.d/keymaps
-nano /etc/conf.d/consolefont
-```
 
 ## Package manager configuration
 Edit `/etc/neko/make.conf` to enable use of all of your CPU cores for compilation.
