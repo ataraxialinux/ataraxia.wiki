@@ -15,13 +15,13 @@ There is a few desktop environments supported by Ataraxia team.
 | openbox        |       yes       |
 | i3             |       yes       |
 | i3-gaps        |       yes       |
+| ratpoison      |     planned     |
 | sway           |       yes       |
-| enlightenment  |       yes       |
+| enlightenment  |    removed      |
 | Xfce           |       yes       |
 | GNOME          |       yes       |
 | Cinnamon       |       no        |
 | MATE           |       no        |
-| LXDE           |       no        |
 | KDE            |   not planned   |
 | LXQT           |   not planned   |
 
@@ -52,9 +52,9 @@ neko emerge xfce-core
 
 After installation you have to update perp configuration
 ```
-rc-update add dbus default
-rc-update add elogind default
-rc-update add lxdm default (if LXDM is installed or lightdm)
+ln -sf /etc/service/dbus /var/service/dbus
+ln -sf /etc/service/elogind /var/service/elogind
+ln -sf /etc/service/lxdm /var/service/lxdm (if LXDM is installed or lightdm)
 ```
 
 # Installing GNOME
@@ -68,11 +68,10 @@ neko emerge gnome-core
 ```
 Next step will be service configuration:
 ```
-rc-update add dbus default
-rc-update add elogind default
-rc-update add networkmanager default
-rc-update add openrc-settingsd default
-rc-update add gdm default
+ln -sf /etc/service/dbus /var/service/dbus
+ln -sf /etc/service/elogind /var/service/elogind
+ln -sf /etc/service/networkmanager /var/service/networkmanager
+ln -sf /etc/service/gdm /var/service/gdm
 ```
 
 # Modifying .xinitrc (if not using display manager)
