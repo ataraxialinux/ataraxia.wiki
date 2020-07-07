@@ -15,13 +15,13 @@ There is a few desktop environments supported by Ataraxia team.
 | openbox        |       yes       |
 | i3             |       yes       |
 | i3-gaps        |       yes       |
-| ratpoison      |     planned     |
+| ratpoison      |       yes       |
 | sway           |       yes       |
-| enlightenment  |    removed      |
+| enlightenment  |     removed     |
 | Xfce           |       yes       |
 | GNOME          |       yes       |
 | Cinnamon       |       no        |
-| MATE           |       no        |
+| MATE           | yes (core only) |
 | KDE            |   not planned   |
 | LXQT           |   not planned   |
 
