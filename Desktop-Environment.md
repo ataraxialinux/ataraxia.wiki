@@ -17,6 +17,7 @@ There is a few desktop environments supported by Ataraxia team.
 | i3-gaps        |       yes       |
 | ratpoison      |       yes       |
 | sway           |       yes       |
+| sowm           |       yes       |
 | enlightenment  |     removed     |
 | Xfce           |       yes       |
 | GNOME          |       yes       |
