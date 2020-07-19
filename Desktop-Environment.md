@@ -18,9 +18,10 @@ There is a few desktop environments supported by Ataraxia team.
 | ratpoison      |       yes       |
 | sway           |       yes       |
 | sowm           |       yes       |
-| enlightenment  |     removed     |
+| enlightenment  |       yes       |
 | Xfce           |       yes       |
 | GNOME          |       yes       |
+| Budgie         |       yes       |
 | Cinnamon       |       no        |
 | MATE           | yes (core only) |
 | KDE            |   not planned   |
