@@ -45,7 +45,7 @@ ifconfig -a | less
 
 ## Setting up network for dhcp
 
-Ataraxia Linux uses ifup/ifdown scripts. To setup your dhcp connection add these strings to /etc/network/interfaces:
+Ataraxia Linux uses ifup/ifdown scripts. To setup your dhcp connection add these strings to `/etc/network/interfaces`:
 ```
 auto lo [your interface]
 iface lo inet loopback
@@ -57,7 +57,7 @@ ifup -a
 ```
 ## Setting up static network
 
-Ataraxia Linux uses ifup/ifdown scripts. To setup your static connection add these strings to /etc/network/interfaces:
+Ataraxia Linux uses ifup/ifdown scripts. To setup your static connection add these strings to `/etc/network/interfaces`:
 ```
 auto lo [your interface]
 iface lo inet loopback
