@@ -1,5 +1,5 @@
 # Introduction
-Welcome to the "Installation:" page! In this page we are explaining installation method of Ataraxia Linux for x86 and PowerPC-based PCs. Installation of Ataraxia Linux is very similar to Gentoo or Arch installation method.
+Welcome to the "Installation:" page! In this page we are going to explain the installation method of Ataraxia Linux for x86 and PowerPC-based PCs. Installation of Ataraxia Linux is very similar to Gentoo or Arch's installation method.
 
 
 # Pre-installation
@@ -45,7 +45,7 @@ ifconfig -a | less
 
 ## Setting up network for dhcp
 
-Ataraxia Linux uses ifup/ifdown scripts. To setup your dhcp connection add these strings to `/etc/network/interfaces`:
+Ataraxia Linux uses ifup/ifdown scripts. To setup your dhcp connection add these strings to /etc/network/interfaces:
 ```
 auto lo [your interface]
 iface lo inet loopback
@@ -57,7 +57,7 @@ ifup -a
 ```
 ## Setting up static network
 
-Ataraxia Linux uses ifup/ifdown scripts. To setup your static connection add these strings to `/etc/network/interfaces`:
+Ataraxia Linux uses ifup/ifdown scripts. To setup your static connection add these strings to /etc/network/interfaces:
 ```
 auto lo [your interface]
 iface lo inet loopback
@@ -72,7 +72,7 @@ ifup -a
 ```
 
 ## Partition the disks
-Ataraxia Linux have 3 partition programs `cfdisk`, `fdisk`, `gdisk` and `cgdisk`. To list disks use this command:
+Ataraxia Linux has 4 partition programs `cfdisk`, `fdisk`, `gdisk` and `cgdisk`. To list disks use this command:
 ```
 fdisk -l
 ```
@@ -86,15 +86,15 @@ gdisk /dev/[your drive]
 ```
 
 ## Format the partitions
-You should have at least 1 partition for `/`. But you can add partitions for `/boot/`, `/home/` and `swap`.
+You should have at least 1 partition for `/`(root). But you can add partitions for `/boot/`, `/home/` and `swap`.
 
 ### Format boot partition (optional for bios users)
-If you decided to make `/boot/` partition use this command: (It's optional in general, but required for EFI users)
+If you decided to make a `/boot/` partition use this command: (It's optional in general, but required for EFI users)
 ```
 mkfs.ext2 /dev/[your boot partition]
 ```
 For EFI users (**REQUIRED**):
-**WARNING**: Don't forget to change partition type to `EFI System Partition (ESP)`!
+**WARNING**: Don't forget to change the partition type to `EFI System Partition (ESP)`!
 ```
 mkfs.fat -F32 /dev/[your boot partition]
 ```
@@ -156,10 +156,10 @@ swapon /dev/[swap partition]
 ```
 
 # Installing stage archive
-Ataraxia Linux have pre-compiled rootfs. It's called stage archive.
+Ataraxia Linux has a pre-compiled rootfs. It's called stage archive.
 
 ## Download stage archive
-To download stage archive use this command:
+To download the stage archive use this command:
 ```
 cd /mnt
 wget https://github.com/ataraxialinux/ataraxia/releases/download/[release]/ataraxialinux-[CPU architecture].tar.zst
@@ -231,7 +231,7 @@ Edit `/etc/hosts`
 ```
 
 ## Changing root password
-This is optional step:
+This is an optional step:
 ```
 passwd
 ```
@@ -297,5 +297,5 @@ and reboot:
 reboot
 ```
 
-# Congratulation
+# Congratulations!
 You have installed Ataraxia Linux on your computer. Explore!
