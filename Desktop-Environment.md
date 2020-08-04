@@ -18,6 +18,7 @@ There is a few desktop environments supported by Ataraxia team.
 | ratpoison      |       yes       |
 | sway           |       yes       |
 | sowm           |       yes       |
+| herbstluftwm   |       yes       |
 | enlightenment  |       yes       |
 | Xfce           |       yes       |
 | GNOME          |       yes       |
