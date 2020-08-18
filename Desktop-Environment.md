@@ -9,6 +9,7 @@ There is a few desktop environments supported by Ataraxia team.
 | twm            |       yes       |
 | weston         |       yes       |
 | dwm            |       yes       |
+| jwm            |       yes       |
 | icewm          |       yes       |
 | scrotwm        |       yes       |
 | bspwm          |       yes       |
