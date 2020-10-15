@@ -45,30 +45,37 @@ ifconfig -a | less
 
 ## Setting up network for dhcp
 
-Ataraxia Linux uses ifup/ifdown scripts. To setup your dhcp connection add these strings to /etc/network/interfaces:
+Ataraxia Linux uses `systemd-networkd`. To setup your dhcp connection add these strings to /etc/systemd/network/00-default.network:
 ```
-auto lo [your interface]
-iface lo inet loopback
-iface [your interface] inet dhcp
+[Match]
+Name=[your interface]
+
+[Network]
+DHCP=ipv4
+
+[DHCP]
+UseDomains=true
 ```
 And restart network configuration using this command:
 ```
-ifup -a
+systemctl restart systemd-networkd
 ```
 ## Setting up static network
 
-Ataraxia Linux uses ifup/ifdown scripts. To setup your static connection add these strings to /etc/network/interfaces:
+Ataraxia Linux uses `systemd-networkd`. To setup your static connection add these strings to /etc/systemd/network/00-default.network:
 ```
-auto lo [your interface]
-iface lo inet loopback
-iface [your interface] inet static
-address [your static address]
-netmask [your netmask for example 255.255.255.0]
-gateway [your gateway]
+[Match]
+Name=[your interface]
+
+[Network]
+Address=[your static address]/24
+Gateway=[your gateway]
+DNS=[your gateway]
+Domains=[your domain name]
 ```
 And restart network configuration using this command:
 ```
-ifup -a
+systemctl restart systemd-networkd
 ```
 
 ## Partition the disks
