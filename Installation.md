@@ -58,6 +58,7 @@ UseDomains=true
 ```
 And restart network configuration using this command:
 ```
+chown systemd-network /etc/systemd/network/00-default.network
 systemctl restart systemd-networkd
 ```
 ## Setting up static network
@@ -75,6 +76,7 @@ Domains=[your domain name]
 ```
 And restart network configuration using this command:
 ```
+chown systemd-network /etc/systemd/network/00-default.network
 systemctl restart systemd-networkd
 ```
 
