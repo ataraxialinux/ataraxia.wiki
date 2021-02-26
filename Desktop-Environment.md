@@ -1,5 +1,5 @@
 # Introduction
-Welcome to the "Desktop Environment" page! On this page, we're explaining the installation of desktop environment in Ataraxia Linux.
+Welcome to the "Desktop Environment" page! On this page, we're explaining the installation of desktop environment in Ataraxia GNU/Linux.
 
 # Available desktops
 There is a few desktop environments supported by Ataraxia team.
@@ -25,7 +25,7 @@ There is a few desktop environments supported by Ataraxia team.
 | GNOME          |       yes       |
 | Budgie         |       yes       |
 | Cinnamon       |       no        |
-| MATE           | yes (core only) |
+| MATE           |       yes       |
 | KDE            |   not planned   |
 | LXQT           |   not planned   |
 
@@ -35,47 +35,36 @@ Before installing X11 you have to add your user in `video` and `input` group. [R
 # Installing X11
 X11 installation is very easy.
 ```
-neko emerge xorg-server xinit xf86-video-[your driver] xf86-input-libinput
-```
-
-# Installing Elogind
-Elogind is very useful to track user sessions.
-```
-neko emerge elogind
+tsukuri emerge xorg-server xinit xf86-video-[your driver] xf86-input-libinput
 ```
 
 # Installing Xfce
 Xfce is a simple and lightweight desktop environment. First, you have to install the xfce metapackage
 ```
-neko emerge xfce
+tsukuri emerge xfce
 ```
 But if you need bare minimal Xfce you can use `xfce-core` metapackage
 ```
-neko emerge xfce-core
+tsukuri emerge xfce-core
 ```
 
 After installation you have to update perp configuration
 ```
-ln -sf /etc/service/dbus /var/service/dbus
-ln -sf /etc/service/elogind /var/service/elogind
-ln -sf /etc/service/lxdm /var/service/lxdm (if LXDM is installed or lightdm)
+systemctl enable lxdm (if LXDM is installed or lightdm)
 ```
 
 # Installing GNOME
-GNOME is a full-featured desktop environment. It makes your life easier and productive. GNOME is a recommended for Ataraxia Linux. First, install the metapackage:
+GNOME is a full-featured desktop environment. It makes your life easier and productive. GNOME is a recommended for Ataraxia GNU/Linux. First, install the metapackage:
 ```
-neko emerge gnome
+tsukuri emerge gnome
 ```
 But if you need bare minimal GNOME you can use `gnome-core` metapackage
 ```
-neko emerge gnome-core
+tsukuri emerge gnome-core
 ```
 Next step will be service configuration:
 ```
-ln -sf /etc/service/dbus /var/service/dbus
-ln -sf /etc/service/elogind /var/service/elogind
-ln -sf /etc/service/networkmanager /var/service/networkmanager
-ln -sf /etc/service/gdm /var/service/gdm
+systemctl enable NetworkManager gdm
 ```
 
 # Modifying .xinitrc (if not using display manager)
@@ -91,7 +80,7 @@ exec [gnome-session/startxfce4/enlightenment_start/or session command for your w
 # Starting X11
 Finally! We can start X11 by using `startx`:
 ```
-$ startx
+tomoko$ startx
 ```
 
 Enjoy!
