@@ -1,4 +1,4 @@
-Welcome to Ataraxia Linux wiki!
+Welcome to Ataraxia GNU/Linux wiki!
 
 Index of Wiki:
  * [Bootstrapping](https://github.com/ataraxialinux/ataraxia/blob/master/docs/bootstrapping.md)
