@@ -26,6 +26,7 @@ There is a few desktop environments supported by Ataraxia team.
 | Budgie         |       yes       |
 | Cinnamon       |       yes       |
 | MATE           |       yes       |
+| LXDE           |       yes       |
 | KDE            |   not planned   |
 | LXQT           |   not planned   |
 
