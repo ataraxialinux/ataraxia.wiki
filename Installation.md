@@ -1,11 +1,11 @@
 # Introduction
-Welcome to the "Installation:" page! In this page we are going to explain the installation method of Ataraxia Linux for x86 and PowerPC-based PCs. Installation of Ataraxia Linux is very similar to Gentoo or Arch's installation method.
+Welcome to the "Installation:" page! In this page we are going to explain the installation method of Ataraxia GNU/Linux for x86 and PowerPC-based PCs. Installation of Ataraxia GNU/Linux is very similar to Gentoo or Arch's installation method.
 
 
 # Pre-installation
 
 ## Verify image
-Ataraxia Linux team provides a PGP keys to sign images. If you want to verify image, you should use GnuPG. Don't forget to add our public key to check signature.
+Ataraxia GNU/Linux team provides a PGP keys to sign images. If you want to verify image, you should use GnuPG. Don't forget to add our public key to check signature.
 Check integrity of iso file:
 ```
 gpg --with-fingerprint ataraxialinux-[CPU architecture].iso.sig ataraxialinux-[CPU architecture].iso
@@ -19,25 +19,25 @@ gpg --with-fingerprint ataraxialinux-[CPU architecture].tar.zst ataraxialinux-[C
 You should write Ataraxia's .iso image on your installation media. You can use your favorite method of doing this. After that, boot from your installation media.
 
 ## Listing keyboard layouts
-Ataraxia Linux supports many keyboard layouts. By default it uses American keyboard layout. To list them you should use this command:
+Ataraxia GNU/Linux supports many keyboard layouts. By default it uses American keyboard layout. To list them you should use this command:
 ```
-ls /usr/share/keymaps/**/*.map.gz | less
+localectl list-keymaps
 ```
 
 ## Setting up your keyboard layout
 If you don't have keyboard with American layout you should set keyboard layout via this command:
 ```
-loadkeys [your layout]
+localectl set-keymap [your layout]
 ```
 
 ## Checking for EFI support [x86-only]
-Ataraxia Linux supports EFI. To check for EFI use this command:
+Ataraxia GNU/Linux supports EFI. To check for EFI use this command:
 ```
 ls /sys/firmware/efi/efivars
 ```
 
 ## Listing network interfaces
-Ataraxia Linux supports networking. To list available network devices use this command:
+Ataraxia GNU/Linux supports networking. To list available network devices use this command:
 ```
 ifconfig -a | less
 ```
@@ -45,7 +45,7 @@ ifconfig -a | less
 
 ## Setting up network for dhcp
 
-Ataraxia Linux uses `systemd-networkd`. To setup your dhcp connection add these strings to /etc/systemd/network/00-default.network:
+Ataraxia GNU/Linux uses `systemd-networkd`. To setup your dhcp connection add these strings to `/etc/systemd/network/00-default.network`:
 ```
 [Match]
 Name=[your interface]
@@ -63,7 +63,7 @@ systemctl restart systemd-networkd
 ```
 ## Setting up static network
 
-Ataraxia Linux uses `systemd-networkd`. To setup your static connection add these strings to /etc/systemd/network/00-default.network:
+Ataraxia GNU/Linux uses `systemd-networkd`. To setup your static connection add these strings to `/etc/systemd/network/00-default.network`:
 ```
 [Match]
 Name=[your interface]
@@ -81,7 +81,7 @@ systemctl restart systemd-networkd
 ```
 
 ## Partition the disks
-Ataraxia Linux has 4 partition programs `cfdisk`, `fdisk`, `gdisk` and `cgdisk`. To list disks use this command:
+Ataraxia GNU/Linux has 4 partition programs `cfdisk`, `fdisk`, `gdisk` and `cgdisk`. To list disks use this command:
 ```
 fdisk -l
 ```
@@ -139,7 +139,7 @@ In order you should to mount boot and root partitions. Mount partitions order:
 mount /dev/[root partition] /mnt
 ```
 
-### Mount boot partition:
+### Mount boot/ESP partition:
 ```
 mkdir -p /mnt/boot
 mount /dev/[boot partition] /mnt/boot
@@ -165,7 +165,7 @@ swapon /dev/[swap partition]
 ```
 
 # Installing stage archive
-Ataraxia Linux has a pre-compiled rootfs. It's called stage archive.
+Ataraxia GNU/Linux has a pre-compiled rootfs. It's called stage archive.
 
 ## Download stage archive
 To download the stage archive use this command:
@@ -181,7 +181,7 @@ bsdtar -xvf ataraxialinux-[CPU architecture].tar.zst -C /mnt
 ```
 
 ## Configuring fstab
-To make Ataraxia Linux bootable you should generate `/etc/fstab` file:
+To make Ataraxia GNU/Linux bootable you should generate `/etc/fstab` file:
 ```
 genfstab -U /mnt >> /mnt/etc/fstab
 ```
@@ -193,80 +193,44 @@ mount --bind /sys /mnt/sys
 mount --bind /dev /mnt/dev
 mount --bind /run /mnt/run
 
-chroot /mnt /bin/mksh
+cp -d /etc/resolv.conf /mnt/etc/resolv.conf
+cp -d /etc/systemd/network/00-default.network /mnt/etc/systemd/network/00-default.network
+
+chroot /mnt /usr/bin/ksh
 ```
 
-# Timezone
-To set time zone:
+# Removing dbus-broker
+In recent releases dbus-broker seems buggy:
 ```
-ln -sf /usr/share/zoneinfo/Region/City /etc/localtime
+tsukuri remove dbus-broker
 ```
-and run `hwclock` to save the changes:
+
+# Updating CA Certificates
+In order to make SSL/TLS work you have to install CA Certificates:
 ```
-hwclock --systohc
+update-ca-trust
 ```
 
 # Syncing local tree
-Ataraxia Linux is a source-based Linux distribution. It uses `neko` to install ports. So we need get them:
+Ataraxia GNU/Linux is a source-based Linux distribution. It uses `tsukuri` to install ports. So we need get them:
 ```
-reposync
+git clone https://github.com/ataraxialinux/ataraxia /usr/ports
 ```
 # Installing firmware (REQUIRED!)
 Ataraxia uses binary blobs for some devices. They can add some functionality or even make your computer boot (people who use AMD/ATI Radeon and NVIDIA cards must install firmware to make your computer boot). Let's install firmware:
 ```
-neko emerge linux-firmware
+tsukuri emerge linux-firmware
 ```
-
-# Basic configuration
-
-## Hostname and domain information
-You may set up your hostname for your PC. It's quite easy by editing `/etc/hostname`, but difficult to come up with a name:
-```
-mypc
-```
-
-## Network configuration
-Follow steps that you have done before installation.
-
-## Package manager configuration
-Edit `/etc/neko/make.conf` to enable use of all of your CPU cores for compilation.
-
-## Extra network configuration:
-Edit `/etc/hosts`
-```
-127.0.0.1	localhost.localdomain		localhost
-::1		localhost.localdomain		localhost
-127.0.1.1	*myhostname.localdomain*	*myhostname*
-```
-
-## Changing root password
-This is an optional step:
-```
-passwd
-```
-
-## Creating user:
-```
-useradd -m -G users,wheel,audio,video,input [your user]
-```
-and change the password:
-```
-passwd [your user]
-```
-
 
 # Final steps
 The main bootloader is:
 ```
-grub - bootloader for x86 and PowerPC. Supports EFI and BIOS (for x86).
+grub         - bootloader for x86 and PowerPC. Supports EFI and BIOS (for x86). (does not work for now)
+systemd-boot - EFI bootloader for x86 and ARM.
 ```
-Installing grub on your system:
+Installing grub on your system (for BIOS):
 ```
-neko emerge grub
-```
-and if you have EFI system:
-```
-neko emerge efibootmgr grub
+tsukuri emerge grub
 ```
 To install grub on your device (for x86):
 ```
@@ -274,9 +238,9 @@ grub-install /dev/[device]
 ```
 For EFI users:
 ```
-grub-install --target=[x86_64 or i386]-efi --efi-directory=[EFI directory] --bootloader-id=GRUB
+bootctl install
 ```
-EFI users should use this (for PowerPC):
+PowerPC users should use this:
 ```
 grub-install
 ```
@@ -284,6 +248,14 @@ And update configuration:
 ```
 grub-mkconfig -o /boot/grub/grub.cfg
 ```
+For EFI users:
+```
+cp /usr/share/systemd/bootctl/loader.conf [EFI System Partition]/loader/loader.conf
+cp /usr/share/systemd/bootctl/ataraxia.conf [EFI System Partition]/loader/entries/ataraxia.conf
+```
+Make sure you have `vmlinuz`  on your EFI system partition.
+
+If you don't have `initramfs.img` on your EFI system partition then remove `initrd  /initramfs.img` from `[EFI System Partition]/loader/entries/ataraxia.conf`
 
 Now, exit chroot environment:
 ```
@@ -307,4 +279,4 @@ reboot
 ```
 
 # Congratulations!
-You have installed Ataraxia Linux on your computer. Explore!
+You have installed Ataraxia GNU/Linux on your computer. Explore!
