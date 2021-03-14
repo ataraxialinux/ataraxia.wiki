@@ -225,30 +225,26 @@ tsukuri emerge linux-firmware
 # Final steps
 The main bootloader is:
 ```
-grub         - bootloader for x86 and PowerPC. Supports EFI and BIOS (for x86). (does not work for now)
+lilo         - BIOS bootloader for x86.
 systemd-boot - EFI bootloader for x86 and ARM.
 ```
-Installing grub on your system (for BIOS):
+Installing LILO on your system (for BIOS users):
 ```
-tsukuri emerge grub
+tsukuri emerge lilo
 ```
-To install grub on your device (for x86):
+Configure bootloader for installation, replace `#DEVICE#` with your HDD/SSD/NVME (eg. /dev/sda) and `#ROOT_DEVICE#` with your root partition (eg. /dev/sda2):
 ```
-grub-install /dev/[device]
+vi /etc/lilo.conf
+```
+To install LILO type:
+```
+lilo
 ```
 For EFI users:
 ```
 bootctl install
 ```
-PowerPC users should use this:
-```
-grub-install
-```
 And update configuration:
-```
-grub-mkconfig -o /boot/grub/grub.cfg
-```
-For EFI users:
 ```
 cp /usr/share/systemd/bootctl/loader.conf [EFI System Partition]/loader/loader.conf
 cp /usr/share/systemd/bootctl/ataraxia.conf [EFI System Partition]/loader/entries/ataraxia.conf
