@@ -226,11 +226,15 @@ tsukuri emerge linux-firmware
 The main bootloader is:
 ```
 lilo         - BIOS bootloader for x86.
-systemd-boot - EFI bootloader for x86 and ARM.
+efibootmgr   - UEFI bootloader.
 ```
 Installing LILO on your system (for BIOS users):
 ```
 tsukuri emerge lilo
+```
+Installing efibootmgr on your system (for UEFI users):
+```
+tsukuri emerge efibootmgr
 ```
 Configure bootloader for installation, replace `#DEVICE#` with your HDD/SSD/NVME (eg. /dev/sda) and `#ROOT_DEVICE#` with your root partition (eg. /dev/sda2):
 ```
@@ -242,12 +246,7 @@ lilo
 ```
 For EFI users:
 ```
-bootctl install
-```
-And update configuration:
-```
-cp /usr/share/systemd/bootctl/loader.conf [EFI System Partition]/loader/loader.conf
-cp /usr/share/systemd/bootctl/ataraxia.conf [EFI System Partition]/loader/entries/ataraxia.conf
+efibootmgr -c -d /dev/[your drive, not a partition] -p [EFI system partition number] -l /vmlinuz -L ataraxia "root=/dev/[root partition where system is installed] rw quiet"
 ```
 Make sure you have `vmlinuz`  on your EFI system partition.
 
