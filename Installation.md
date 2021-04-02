@@ -246,7 +246,7 @@ lilo
 ```
 For EFI users:
 ```
-efibootmgr -c -d /dev/[your drive, not a partition] -p [EFI system partition number] -l /vmlinuz -L ataraxia "root=/dev/[root partition where system is installed] rw quiet"
+efibootmgr -c -d /dev/[your drive, not a partition] -p [EFI system partition number] -l /vmlinuz -L ataraxia -u "root=/dev/[root partition where system is installed] rw quiet"
 ```
 Make sure you have `vmlinuz`  on your EFI system partition.
 
