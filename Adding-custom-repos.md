@@ -24,8 +24,5 @@ Scroll down to "repos="/usr/ports/packages" and add your repo by adding a space,
 
 Of course, replace [repo-name] with the name of the repo. Write and quit.
 
-If there is a "stuff" folder in the repo, add it to the main "stuff" folder on the official repo.
-
-    cd /usr/ports/[repo-name]/stuff && cp -r * /usr/ports/stuff
 
 Congrats! You just added a custom repo! Go ahead and try emerging a package from the custom repo!
