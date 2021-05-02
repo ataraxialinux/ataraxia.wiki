@@ -6,4 +6,4 @@ Index of Wiki:
  * [Package management](https://github.com/ataraxialinux/ataraxia/wiki/Package-management)
  * [User management](https://github.com/ataraxialinux/ataraxia/wiki/User-management)
  * [Desktop Environment](https://github.com/ataraxialinux/ataraxia/wiki/Desktop-Environment)
- * [Adding custom repos](https://github.com/ataraxialinux/ataraxia/wiki/Adding-custom-repos)
+ * [Adding custom repositories](https://github.com/ataraxialinux/ataraxia/wiki/Adding-custom-repositories)
