@@ -8,11 +8,11 @@ Welcome to the "Installation:" page! In this page we are going to explain the in
 Ataraxia GNU/Linux team provides a PGP keys to sign images. If you want to verify image, you should use GnuPG. Don't forget to add our public key to check signature.
 Check integrity of iso file:
 ```
-gpg --with-fingerprint ataraxialinux-[CPU architecture].iso.sig ataraxialinux-[CPU architecture].iso
+gpg --verify ataraxialinux-[CPU architecture].iso.asc ataraxialinux-[CPU architecture].iso
 ```
 Same with stage archive:
 ```
-gpg --with-fingerprint ataraxialinux-[CPU architecture].tar.zst ataraxialinux-[CPU architecture].tar.zst
+gpg --verify ataraxialinux-[CPU architecture].tar.zst.asc ataraxialinux-[CPU architecture].tar.zst
 ```
 
 ## Boot into Live CD
