@@ -199,12 +199,6 @@ cp -d /etc/systemd/network/00-default.network /mnt/etc/systemd/network/00-defaul
 chroot /mnt /usr/bin/ksh
 ```
 
-# Removing dbus-broker
-In recent releases dbus-broker seems buggy:
-```
-tsukuri remove dbus-broker
-```
-
 # Updating CA Certificates
 In order to make SSL/TLS work you have to install CA Certificates:
 ```
