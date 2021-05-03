@@ -1,5 +1,5 @@
 # Introduction
-Welcome to the "Installation:" page! In this page we are going to explain the installation method of Ataraxia GNU/Linux for x86 and PowerPC-based PCs. Installation of Ataraxia GNU/Linux is very similar to Gentoo or Arch's installation method.
+Welcome to the "Installation:" page! In this page we are going to explain the installation method of Ataraxia GNU/Linux. Installation of Ataraxia GNU/Linux is very similar to Gentoo or Arch's installation method.
 
 
 # Pre-installation
